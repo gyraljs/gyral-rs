@@ -110,7 +110,7 @@ ownership, HTTPS cookie policy, recovery, and retention decisions.
 
 The default file is `.local/notes.sqlite`, independent of the process working
 directory. `GYRAL_NOTES_DB` overrides it. Startup creates its parent directory,
-opens a four-connection SQLx 0.9.0 pool, and runs numbered migrations before
+opens a four-connection SQLx 0.9.1 pool, and runs numbered migrations before
 binding HTTP. Pool acquisition and SQLite lock waiting have three-second limits.
 Reads return at most 200 notes. An immediate write transaction enforces the
 200-note quota and ownership through conditional SQL. A full notebook returns a

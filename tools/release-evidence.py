@@ -163,7 +163,7 @@ def main():
                 destination = stage / 'licenses' / f"{package['name']}-{package['version']}" / text.name
                 destination.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(text, destination)
-        certificate_license = stage / 'licenses/webpki-root-certs-1.0.9/LICENSE'
+        certificate_license = stage / 'licenses/webpki-root-certs-1.0.12/LICENSE'
         if not any(certificate_license.parent.glob('LICENSE*')):
             raise ValueError('The TLS certificate-data agreement must ship with the binary')
         for name in ['LICENSE', 'THIRD_PARTY_NOTICES.md']:

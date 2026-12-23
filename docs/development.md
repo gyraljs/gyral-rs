@@ -3,8 +3,8 @@
 Run commands from the repository root. Rust is pinned to 1.99.1, edition 2024;
 Node 24.22.0 and pnpm 12.14.0 build the example bundles. Python 3.11+ runs policy
 checks. Install cargo-nextest 0.9.148, cargo-deny 0.20.2, cargo-audit 0.22.2,
-cargo-cyclonedx 0.5.9, and SQLx CLI 0.9.0 for
-the full gate. The CLI and query macros use the same SQLx 0.9.0 release.
+cargo-cyclonedx 0.5.9, and SQLx CLI 0.9.1 for
+the full gate. The CLI and query macros use the same SQLx 0.9.1 release.
 
 ```sh
 rustup show
@@ -12,7 +12,7 @@ corepack enable
 corepack prepare pnpm@12.14.0 --activate
 cargo install cargo-nextest --version 0.9.148 --locked
 cargo install cargo-deny --version 0.20.2 --locked
-cargo install sqlx-cli --version 0.9.0 --locked --no-default-features --features sqlite
+cargo install sqlx-cli --version 0.9.1 --locked --no-default-features --features sqlite
 cargo install cargo-audit --version 0.22.2 --locked
 cargo install cargo-cyclonedx --version 0.5.9 --locked
 pnpm install --frozen-lockfile
@@ -59,12 +59,11 @@ than forcing an incompatible override.
 
 pnpm 12 reads build permissions from [pnpm-workspace.yaml](../pnpm-workspace.yaml).
 Only esbuild may run an installation script. Its `minimumReleaseAge` holds every
-version for two weeks. Two owner-approved, already verified Gyral releases are exempt
-by exact version: 0.3.8 until November 12, 2026, which only the Gyral canary installs,
-and 0.3.9, which the examples pin, until November 13. The next dependency update after
-each date removes that exemption. Future Gyral versions still pass through that gate;
-`make gyral-canary GYRAL_CANARY=x.y.z GYRAL_CANARY_AGE_GATE=off` tests a younger release
-in a throwaway copy without adopting it. Docker builds, source distributions, and the
+version for two weeks, Gyral releases included. When the owner approves and verifies a
+younger Gyral release, `minimumReleaseAgeExclude` exempts its exact versions, and the next
+dependency update after the release turns two weeks old removes the exemption. No release
+is exempt now. To test a younger one in a throwaway copy without adopting it, run
+`make gyral-canary GYRAL_CANARY=x.y.z GYRAL_CANARY_AGE_GATE=off`. Docker builds, source distributions, and the
 release fingerprint include this configuration.
 
 ## Commands
