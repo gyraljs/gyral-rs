@@ -38,7 +38,7 @@ jobs:
       - run: rustup toolchain install 1.99.1 --profile minimal --component rustfmt --component clippy
       - run: cargo install cargo-nextest --version 0.9.148 --locked && cargo install cargo-deny --version 0.20.2 --locked
       - run: cargo install cargo-audit --version 0.22.2 --locked && cargo install cargo-cyclonedx --version 0.5.9 --locked
-      - run: cargo install sqlx-cli --version 0.9.0 --locked --no-default-features --features sqlite
+      - run: cargo install sqlx-cli --version 0.9.1 --locked --no-default-features --features sqlite
       - run: cargo install cargo-semver-checks --version 0.51.0 --locked
       - run: pnpm install --frozen-lockfile && pnpm exec playwright install --with-deps chromium webkit
       - run: make prepare-native

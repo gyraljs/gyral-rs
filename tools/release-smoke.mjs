@@ -60,7 +60,7 @@ try {
   await rm(source, { recursive: true });
   await execute('tar', ['xzf', `${root}/${binaryName}`, '-C', directory]);
   const binary = join(directory, `gyral-rs-${descriptor.version}`);
-  const license = await readFile(join(binary, 'licenses/webpki-root-certs-1.0.9/LICENSE'), 'utf8');
+  const license = await readFile(join(binary, 'licenses/webpki-root-certs-1.0.12/LICENSE'), 'utf8');
   assert.ok(license.includes('Community Data License Agreement'));
   for (const name of ['@gyral-core-0.3.9', '@gyral-ssr-0.3.9']) {
     assert.ok((await readFile(join(binary, 'licenses', name, 'LICENSE'), 'utf8')).includes('MIT'));

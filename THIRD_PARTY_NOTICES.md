@@ -20,7 +20,7 @@ of Contributor Covenant 2.1. Its upstream attribution, enforcement guidelines,
 and public community reporting contact are preserved.
 
 Local binary release artifacts collect available Cargo dependency license/notice
-texts. The target-conditional OTLP TLS certificate-data package `webpki-root-certs` 1.0.9 uses
+texts. The target-conditional OTLP TLS certificate-data package `webpki-root-certs` 1.0.12 uses
 [CDLA-Permissive-2.0](https://cdla.dev/permissive-2-0/); its agreement is included
 in the archive. The [release inventories](docs/design/operations-and-release.md)
 record Rust dependencies, the pinned native V8 archive, and Gyral inputs. They

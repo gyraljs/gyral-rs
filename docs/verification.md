@@ -1,5 +1,59 @@
 # Verification evidence
 
+## Advisory fixes — December 23, 2026
+
+This update adopts the fixes for nine advisories and replaces four yanked crates. Without it,
+`cargo deny` and `cargo audit` reject the lockfile, so no dependency pull request can pass.
+Ages were taken at 13:09 UTC on December 23 from crates.io: a version published after
+13:09 UTC on December 9 waits. These moved:
+
+| Crate | From → to (published, 2026) | Advisory or reason | Reached by |
+| --- | --- | --- | --- |
+| serde_json | 1.0.154 → 1.0.157 (December 7) | RUSTSEC-2026-0649, 0650, and 0659 | All four published crates and both examples |
+| url | 2.5.8 → 2.5.9, with form_urlencoded 1.2.3 (November 20) | RUSTSEC-2026-0592 | The renderer, adapter, and front-door crates through `deno_core`; both examples |
+| libsqlite3-sys | 0.37.0 → 0.40.0 (November 11), with SQLx 0.9.0 → 0.9.1 (November 18), whose range admits it | RUSTSEC-2026-0459 | The unpublished Askama example |
+| rustls-webpki | 0.103.15 → 0.103.17 (November 12) | RUSTSEC-2026-0382 | The unpublished axum example |
+| webpki-root-certs | 1.0.9 → 1.0.12 (November 10) | RUSTSEC-2026-0383 | The unpublished axum example, target-conditionally |
+| ctutils | 0.4.3 → 0.4.9 (December 6) | RUSTSEC-2026-0385 | The unpublished Askama example's `hmac` |
+| rustix | 1.1.5 → 1.1.6 (October 27) | RUSTSEC-2026-0486 | Tests only, through `tempfile` |
+| serde, serde_core, serde_derive | 1.0.229 → 1.0.230 (December 8) | 1.0.229 is yanked | All four published crates and both examples |
+| pin-project-lite | 0.2.17 → 0.2.19 (December 2) | 0.2.17 is yanked | Three published crates and both examples |
+
+The published crates' caret lower bounds stay where they were verified, so this lockfile does not
+change what an application resolves. An application whose own lockfile holds serde_json below
+1.0.157 or url below 2.5.9 must update them itself.
+
+The three dated ignores leave `deny.toml`, the Makefile, and [security](security.md)
+(`gyral-rs-7ww`); the `paste` exception, RUSTSEC-2024-0436, is the only one left. The
+CDLA-Permissive-2.0 allowance follows webpki-root-certs to 1.0.12. The four Gyral release-age
+exemptions, which ran out on November 12 and 13, leave `pnpm-workspace.yaml`; the frozen
+installation and the canary's installation of 0.3.8 and 0.3.9 pass the age gate without them.
+SQLx CLI moves to 0.9.1 with the library.
+
+Other updates that are old enough are not part of this change, among them Gyral 0.3.10,
+`deno_core` 0.414.0, Tokio 1.54.1, Node 24.24.0, Rust 1.100.1, and pnpm 12.28.0.
+metrics-exporter-prometheus 0.19 needs metrics 0.25, so those two must move together.
+
+Every step of `make ci` passed with Rust 1.99.1, Node 24.22.0, and pnpm 12.14.0, run as separate
+commands: **71 nextest tests** (one skipped, the explicit runtime measurement), ten doctests,
+strict Clippy, formatting, Rust docs, frozen npm installation, policy, artifact, client-artifact
+and operating checks, the release-tool regressions, all Chromium/WebKit SSR, client and notes
+suites, the notes schema check, `cargo deny`, and `cargo audit` with the `paste` ignore alone.
+`make gyral-canary` passed for 0.3.8 and 0.3.9. The host lacks some of WebKit's system libraries;
+they were unpacked from Ubuntu's packages beside a private browser copy, and Playwright's host
+check was skipped. The Askama client entry is unchanged at 86,958 bytes, with 5,267 bytes of CSS.
+
+The remaining checks ran in a clone that held the same files, committed, apart from this entry.
+`make client-docker-smoke` passed: native CRUD, SQLite persistence and cookie ownership across
+container replacement, verified assets and CSP, UID 10001, no Node, Deno, or V8, and SIGTERM.
+`make release-evidence` passed the SSR container smoke, assembled 290 SSR inventory components,
+and ran the extracted binary on the Ubuntu 26.04 host. `make package` dry-ran the four crates
+(12.9, 37.4, 20.4, and 18.8 KiB compressed) and the docs.rs build; nothing was uploaded.
+`make load` passed its budgets: **2,718 successful requests** over 60.10 seconds, **45.22
+requests/second**, **125.52 ms p95**, **147.96 ms p99**, **42.34 MiB peak RSS**, **0.04 MiB
+growth**, and at most four of sixteen queue positions; other containers were running on the
+host. The runtime evaluation and mutation checks were not rerun, and no workflow ran on GitHub.
+
 ## SSR protocol 1 — October 31, 2026
 
 gyral-rs now accepts Gyral bundles by SSR protocol rather than by one exact release (Gyral's
