@@ -241,12 +241,12 @@ every version for this repository's builds, CI, and containers.
   dependency.
 - **Internal crates** use `version = "x.y.z"` plus `path`, so the workspace builds
   from source and the registry copy names the matching release.
-- **`deno_core` stays exact (`=0.412.0`).** It is a 0.x crate, so a caret would
-  already stop at 0.412.x. The exact pin also excludes 0.412.x patch releases,
+- **`deno_core` stays exact (`=0.413.0`).** It is a 0.x crate, so a caret would
+  already stop at 0.413.x. The exact pin also excludes 0.413.x patch releases,
   which may move to a new `deno_v8` line and with it a different V8 major
   version, native archive, and heap and termination behavior that the renderer
   was not tested against.
-- **`v8` itself is left to the application.** `deno_core` 0.412.0 accepts V8 150.x.
+- **`v8` itself is left to the application.** `deno_core` 0.413.0 accepts V8 150.x.
   The application's lockfile and archive pin select the exact build, so a V8
   security fix within 150.x does not need a gyral-rs release. The renderer guide
   tells applications to keep `v8` at the reviewed 150.4.0 until they review a new

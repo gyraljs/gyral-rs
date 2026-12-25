@@ -58,7 +58,7 @@ also available as `gyral::axum`, maps results to Axum responses.
 ## Supported builds
 
 The tested target is `x86_64-unknown-linux-gnu` with Rust 1.99 or later.
-`gyral-renderer` 0.1 requires `deno_core` exactly 0.412.0, which resolves V8
+`gyral-renderer` requires `deno_core` exactly 0.413.0, which resolves V8
 150.x; the reviewed native archive is V8 **150.4.0**. Other targets may build but
 have no support claim.
 

@@ -67,7 +67,7 @@ def main():
     bundle = json.loads((ROOT / 'examples/axum-app/dist/manifest.json').read_text())
     evidence = {
         'scope': 'Synthetic Gyral fixture, release test binary, fresh isolate per request, one closed-loop client per worker, three separate five-second windows per configuration. No HTTP, queued load, application SLO, isolate reuse, leak proof, or capacity claim.',
-        'gyral': bundle['gyral'], 'ssr_protocol': bundle['abi'], 'deno_core': '0.412.0', 'v8': '150.4.0',
+        'gyral': bundle['gyral'], 'ssr_protocol': bundle['abi'], 'deno_core': '0.413.0', 'v8': '150.4.0',
         'rustc': subprocess.check_output(['rustc', '--version'], cwd=ROOT, text=True).strip(),
         'cpu_count': os.cpu_count(), 'architecture': os.uname().machine,
         'manifest_sha256': hashlib.sha256((ROOT / 'examples/axum-app/dist/manifest.json').read_bytes()).hexdigest(),

@@ -14,7 +14,7 @@
 **Render Gyral components inside Rust, then hydrate them in the browser.**
 
 `gyral-rs` embeds [Gyral](https://gyral.dev) server rendering through
-[`deno_core`](https://docs.rs/deno_core/0.412.0/deno_core/). Your Rust application
+[`deno_core`](https://docs.rs/deno_core/0.413.0/deno_core/). Your Rust application
 owns routes, authorization, data loading, and mutations. The renderer receives
 an approved JSON view of that data and returns the application's HTML. Gyral in
 the browser adopts the rendered components and activates their behavior.
@@ -52,7 +52,7 @@ examples install the exact published `@gyral/core` and `@gyral/ssr` **0.3.11**
 packages from npm, and the Gyral canary also builds and renders them with 0.3.8.
 
 The supported embedded build is **Linux x86_64 GNU**, **Rust 1.100.1**, edition
-2024, with `deno_core` **0.412.0** and V8 **150.4.0**. Other targets have no tested
+2024, with `deno_core` **0.413.0** and V8 **150.4.0**. Other targets have no tested
 support claim. The examples use synthetic data; complete application compatibility
 and workload-specific deployment targets still need application-level evidence.
 

@@ -6,6 +6,17 @@ telemetry-label change increases the minor version; compatible fixes increase
 the patch version. The [release runbook](docs/releasing.md) describes how an
 entry becomes a crates.io release.
 
+## [Unreleased]
+
+### Fixed
+
+- The renderer moves to `deno_core` 0.413.0, which keeps V8's view of the runtime's built-in
+  functions alive until the isolate is gone
+  ([denoland/deno#37026](https://github.com/denoland/deno/pull/37026)). Before, a background
+  compilation still running while an isolate shut down could read freed memory, and the
+  renderer shuts one down after every request. V8 stays at 150.4.0, so the pinned native
+  archive doesn't change.
+
 ## [0.8.0] - 2026-10-31
 
 ### Changed

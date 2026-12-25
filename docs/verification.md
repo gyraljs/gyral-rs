@@ -1,5 +1,60 @@
 # Verification evidence
 
+## Dependency update — December 25, 2026
+
+This update applies the two-week release-age rule (Gyral's ADR 0032, [security](security.md)) to
+what the advisory fixes below left waiting. Ages come from crates.io, the npm registry,
+static.rust-lang.org, nodejs.org's `index.json`, and GitHub releases: a version published after
+18:00 UTC on December 11 waits. These moved:
+
+| Set | From → to (published, 2026) |
+| --- | --- |
+| Embedded runtime | `deno_core` 0.412.0 → 0.413.0, with `deno_ops` 0.289.0, `serde_v8` 0.322.0, and `deno_v8` 0.5.0 (October 21). V8 stays at 150.4.0 with the same reviewed archive |
+| Cargo lockfile | Tokio 1.53.3 → 1.54.1 (October 21), SHA-2 0.11.1 → 0.11.3 (November 30), getrandom 0.4.3 → 0.4.4 (December 7), r-efi 6.0.0 → 7.2.0 (November 13) |
+| Rust | 1.99.1 → 1.100.1 (November 27), in `rust-toolchain.toml`, CI, the release workflow and both images' build stage. The MSRV stays 1.99 |
+| Node | 24.22.0 → 24.24.0 (December 7, a security release), in `.node-version` and both images' build stage |
+| Base images | `node:24.24.0-trixie-slim` and `rust:1.100.1-trixie` by the digest of each tag's newest rebuild, and `debian:trixie-20261218-slim` (Debian 13.8, released on November 21) |
+| npm | Playwright and playwright-core 1.64.1 → 1.66.0, pnpm 12.14.0 → 12.29.0 (both December 10) |
+| Gyral | 0.3.9 → 0.3.11 (December 23) for the examples and as the canary's newest release. The owner verified it, so it comes in early through exact exemptions that end on January 6, 2027 |
+| CI actions | setup-node 7.2.0 (December 2) and crates-io-auth-action 1.0.6 (October 21), pinned to their commits |
+
+`deno_core` 0.413.0 carries one fix that matters here
+([denoland/deno#37026](https://github.com/denoland/deno/pull/37026)): the data behind V8's fast API
+calls was freed before the isolate was disposed of, so a background compilation still running
+could read freed memory and crash. The upstream report is on V8 150.x, and the renderer disposes
+of an isolate after every request. No crash was reproduced in gyral-rs.
+
+These wait:
+
+- **`deno_core` 0.414.0 and V8 158.** 0.414.0 is old enough, but doesn't compile with the
+  `include_icu_data` feature: it calls `v8::icu::set_common_data_77`, and V8 158.0.0 and 158.1.0
+  only have `set_common_data_78`. 0.415.0 makes the same call.
+- **metrics 0.25 with metrics-exporter-prometheus 0.19.** Old enough, but breaking for
+  applications that install a recorder, so it is a change of its own.
+- Too young: Tokio 1.54.2 and 1.55.0, tracing 0.1.45, tracing-subscriber 0.3.24, thiserror 2.0.22
+  to 2.0.24, `deno_core` 0.415.0, and Rust 1.101.0.
+
+Every step of `make ci` passed with Rust 1.100.1, Node 24.24.0, and pnpm 12.29.0, run as separate
+commands: **71 nextest tests** (one skipped, the explicit runtime measurement), ten doctests,
+strict Clippy, formatting, Rust docs, frozen npm installation, policy, artifact, client-artifact
+and operating checks, the release-tool regressions, all Chromium/WebKit SSR, client and notes
+suites, the notes schema check, `cargo deny`, and `cargo audit` with the `paste` ignore alone.
+`make gyral-canary` passed for 0.3.8 and 0.3.11. As before, WebKit's missing system libraries were
+unpacked beside a private browser copy, and Playwright's host check was skipped. The Askama client
+entry shrinks from 86,958 to 69,547 bytes, because bundles built with esbuild carry no development
+code since Gyral 0.3.10; its CSS stays at 5,267 bytes.
+
+The remaining checks ran on the same files, committed, apart from this entry.
+`make client-docker-smoke` passed: native CRUD, SQLite persistence and cookie ownership across
+container replacement, verified assets and CSP, UID 10001, no Node, Deno, or V8, and SIGTERM.
+`make release-evidence` passed the SSR container smoke, assembled 290 SSR inventory components
+and three npm production inputs, and ran the extracted binary on the host. `make package` dry-ran
+the four crates (12.2, 37.3, 20.3, and 18.7 KiB compressed) and the docs.rs build; nothing was
+uploaded. `make load` passed its budgets: **2,836 successful requests** over 60.07 seconds,
+**47.21 requests/second**, **132.11 ms p95**, **148.03 ms p99**, **42.26 MiB peak RSS**, no RSS
+growth, and at most four of sixteen queue positions; other work was running on the host. The
+runtime evaluation and mutation checks were not rerun, and no workflow ran on GitHub.
+
 ## Advisory fixes — December 23, 2026
 
 This update adopts the fixes for nine advisories and replaces four yanked crates. Without it,
