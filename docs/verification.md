@@ -1,5 +1,23 @@
 # Verification evidence
 
+## metrics 0.25 — December 25, 2026
+
+metrics 0.24.6 → 0.25.1 (December 1) and metrics-exporter-prometheus 0.18.3 → 0.19.0
+(November 30) move together, because the exporter registers its recorder with one 0.x line of
+`metrics`. The lockfile follows with metrics-util 0.21.0, rand_xoshiro 0.8.2, and
+sketches-ddsketch 0.4.2, and drops crossbeam-epoch; all are more than two weeks old. No source
+line changed. It is breaking for an application that keeps a 0.24 recorder, which the changelog
+says.
+
+The checks listed under the dependency update below all passed again on this change, with the
+same test counts: every step of `make ci`, `make gyral-canary` for 0.3.8 and 0.3.11,
+`make client-docker-smoke`, `make release-evidence` (287 SSR inventory components), `make package`
+(12.2, 36.8, 20.3, and 18.7 KiB compressed; nothing uploaded), and `make load`: **3,052 successful
+requests** over 60.08 seconds, **50.80 requests/second**, **85.00 ms p95**, **97.64 ms p99**,
+**42.44 MiB peak RSS**, **1.36 MiB growth**, and at most four of sixteen queue positions. Other
+work was running on the host during both load runs, so their difference is not a comparison of
+the two versions.
+
 ## Dependency update — December 25, 2026
 
 This update applies the two-week release-age rule (Gyral's ADR 0032, [security](security.md)) to
@@ -30,7 +48,7 @@ These wait:
   `include_icu_data` feature: it calls `v8::icu::set_common_data_77`, and V8 158.0.0 and 158.1.0
   only have `set_common_data_78`. 0.415.0 makes the same call.
 - **metrics 0.25 with metrics-exporter-prometheus 0.19.** Old enough, but breaking for
-  applications that install a recorder, so it is a change of its own.
+  applications that install a recorder, so it is a change of its own (above).
 - Too young: Tokio 1.54.2 and 1.55.0, tracing 0.1.45, tracing-subscriber 0.3.24, thiserror 2.0.22
   to 2.0.24, `deno_core` 0.415.0, and Rust 1.101.0.
 

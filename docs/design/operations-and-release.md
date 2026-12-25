@@ -61,8 +61,10 @@ of logs. Export is disabled when the example endpoint is absent.
 
 ## Metrics and request limits
 
-The renderer records through the `metrics` facade. Without a host recorder,
-recording is a no-op. The host supplies a Prometheus recorder and `/metrics`:
+The renderer records through the `metrics` 0.25 facade. Without a host recorder,
+recording is a no-op. A recorder for another 0.x line of `metrics` is a separate
+global and receives nothing from the renderer, so the host's exporter must use the
+same line. The host supplies a Prometheus recorder and `/metrics`:
 
 | Metric | Labels or interpretation |
 | --- | --- |

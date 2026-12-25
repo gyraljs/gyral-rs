@@ -8,6 +8,14 @@ entry becomes a crates.io release.
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the renderer records its metrics through `metrics` 0.25 (0.24 before). An
+  application that installs a recorder has to move with it, for example to
+  `metrics-exporter-prometheus` 0.19. A recorder built for 0.24 still compiles, but no longer
+  receives `gyral_render_requests_total` and `gyral_render_duration_seconds`. Metric names and
+  labels are unchanged.
+
 ### Fixed
 
 - The renderer moves to `deno_core` 0.413.0, which keeps V8's view of the runtime's built-in
