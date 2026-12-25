@@ -39,7 +39,7 @@ assert.equal(npm.components.length, 3);
 for (const component of npm.components) {
   assert.equal(component.hashes[0].alg, 'SHA-512');
   assert.match(component.hashes[0].content, /^[a-f0-9]{128}$/);
-  if (component.name.startsWith('@gyral/')) assert.equal(component.version, '0.3.9');
+  if (component.name.startsWith('@gyral/')) assert.equal(component.version, '0.3.11');
 }
 const sourceName = descriptor.artifacts.find(name => name.endsWith('-source.tar.gz'));
 const binaryName = descriptor.artifacts.find(name => name.endsWith('.tar.gz') && name !== sourceName);
@@ -62,7 +62,7 @@ try {
   const binary = join(directory, `gyral-rs-${descriptor.version}`);
   const license = await readFile(join(binary, 'licenses/webpki-root-certs-1.0.12/LICENSE'), 'utf8');
   assert.ok(license.includes('Community Data License Agreement'));
-  for (const name of ['@gyral-core-0.3.9', '@gyral-ssr-0.3.9']) {
+  for (const name of ['@gyral-core-0.3.11', '@gyral-ssr-0.3.11']) {
     assert.ok((await readFile(join(binary, 'licenses', name, 'LICENSE'), 'utf8')).includes('MIT'));
   }
   const bundle = JSON.parse(await readFile(join(binary, 'dist/manifest.json'), 'utf8'));

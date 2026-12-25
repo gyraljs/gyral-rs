@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/gyraljs/gyral-rs/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gyraljs/gyral-rs/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/github/license/gyraljs/gyral-rs)](LICENSE)
-[![Rust 1.99.1](https://img.shields.io/badge/Rust-1.99.1-orange?logo=rust)](rust-toolchain.toml)
+[![Rust 1.100.1](https://img.shields.io/badge/Rust-1.100.1-orange?logo=rust)](rust-toolchain.toml)
 [![Gyral 0.3.8+, protocol 1](https://img.shields.io/badge/Gyral-0.3.8%2B%2C%20protocol%201-blue)](docs/design/bundle-contract.md#supported-protocols)
 [![GitHub stars](https://img.shields.io/github/stars/gyraljs/gyral-rs)](https://github.com/gyraljs/gyral-rs/stargazers)
 [![GitHub forks](https://img.shields.io/github/forks/gyraljs/gyral-rs)](https://github.com/gyraljs/gyral-rs/forks)
@@ -48,10 +48,10 @@ This is an experimental, pre-1.0 workspace with executable examples and recorded
 accepts [protocol 1](docs/design/bundle-contract.md) bundles from Gyral **0.3.8 or newer**,
 so a Gyral release that keeps the protocol needs no new gyral-rs release; the
 [changelog](CHANGELOG.md) names the Gyral release each earlier version accepts. The
-examples install the exact published `@gyral/core` and `@gyral/ssr` **0.3.9**
+examples install the exact published `@gyral/core` and `@gyral/ssr` **0.3.11**
 packages from npm, and the Gyral canary also builds and renders them with 0.3.8.
 
-The supported embedded build is **Linux x86_64 GNU**, **Rust 1.99.1**, edition
+The supported embedded build is **Linux x86_64 GNU**, **Rust 1.100.1**, edition
 2024, with `deno_core` **0.412.0** and V8 **150.4.0**. Other targets have no tested
 support claim. The examples use synthetic data; complete application compatibility
 and workload-specific deployment targets still need application-level evidence.
@@ -88,7 +88,7 @@ it links V8, so pin and verify the native archive as the
 
 ## Quick start
 
-Install Rust 1.99.1, Node 24.22.0, pnpm 12.14.0, Python 3.11 or later, and GNU
+Install Rust 1.100.1, Node 24.24.0, pnpm 12.29.0, Python 3.11 or later, and GNU
 Make. Use the [development guide](docs/development.md) for the additional tools
 required by the full test gate.
 
@@ -96,7 +96,7 @@ required by the full test gate.
 git clone https://github.com/gyraljs/gyral-rs.git
 cd gyral-rs
 corepack enable
-corepack prepare pnpm@12.14.0 --activate
+corepack prepare pnpm@12.29.0 --activate
 pnpm install --frozen-lockfile
 ```
 

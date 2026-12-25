@@ -143,7 +143,7 @@ The owner publishes with the [release runbook](../releasing.md); until 0.1.0 is
 on crates.io, consumers use a reviewed checkout and path dependencies. Published
 requirements are caret ranges, except the exact `deno_core` pin that the runbook
 justifies; `Cargo.lock` keeps this repository's builds exact. Gyral build inputs
-come from the published npm 0.3.9 packages, pinned with SHA-512 registry
+come from the published npm 0.3.11 packages, pinned with SHA-512 registry
 integrity in the frozen lockfile. An empty build cache requires access to the
 registry.
 
@@ -154,7 +154,7 @@ new one under the two-week age rule ([development](../development.md)), while th
 already accept any release that keeps a supported protocol. The Gyral canary,
 `make gyral-canary` and its [workflow](../../.github/workflows/gyral-canary.yml), builds
 the SSR example with each supported protocol's minimum and newest releases, now 0.3.8
-and 0.3.9, each in a throwaway copy, and renders it through the renderer test, the
+and 0.3.11, each in a throwaway copy, and renders it through the renderer test, the
 artifact checks, and the browser suites. Started by hand with a newly published
 release, it tests that release with the age gate off, without adopting it. Releases
 between the minimum and the newest rest on the protocol holding rather than on a
@@ -219,7 +219,7 @@ the release workflow attaches it to the GitHub release for each tagged version.
 The workflow has passed on GitHub's hosted `ubuntu-24.04` runner; the
 [verification record](../verification.md) names the run.
 
-The examples use the published npm Gyral core and SSR release `0.3.9`. The frozen pnpm
+The examples use the published npm Gyral core and SSR release `0.3.11`. The frozen pnpm
 lockfile supplies SHA-512 integrity for registry archives. The release descriptor records
 the bundle's Gyral release and SSR protocol, and the release smoke checks that the extracted
 binary logs the same values at startup. `npm-production.cdx.json`

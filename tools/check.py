@@ -30,7 +30,7 @@ for skill in json.loads((ROOT / "skills.lock.json").read_text())["skills"]:
 javascript = json.loads((ROOT / 'package.json').read_text())
 javascript_lock = (ROOT / 'pnpm-lock.yaml').read_text()
 # The examples adopt one exact Gyral release; the crates accept any release of a supported protocol.
-adopted = '0.3.9'
+adopted = '0.3.11'
 for name in ('@gyral/core', '@gyral/ssr'):
     if javascript['dependencies'].get(name) != adopted:
         errors.append(f'{name}: pin the verified npm release exactly')

@@ -122,7 +122,7 @@ separate from HTTP and from Gyral's release numbers. JavaScript receives JSON da
 returns a string or a promise of a string. The manifest names the protocol and the Gyral
 release; startup accepts protocol 1 from any stable Gyral 0.3.8 or newer. After bundle
 evaluation the runtime requires `gyralBundleVersion` to name a supported protocol before
-invoking the entrypoint. The example bundles Gyral `0.3.9`, renders through its own SSR
+invoking the entrypoint. The example bundles Gyral `0.3.11`, renders through its own SSR
 implementation, and builds a matching hydration bundle. Rust does not reproduce
 Gyral's HTML escaping, component serialization, or hydration protocol.
 

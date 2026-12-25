@@ -152,7 +152,7 @@ The fixture checks actual Gyral stores, shared updates, forms, escaping,
 timezone transitions, error recovery, and DOM adoption under CSP. Read
 [assets and CSP](assets-and-csp.md) and [verification](../verification.md) for
 their exact scope. The Gyral canary (`make gyral-canary`) builds the example with
-protocol 1's minimum and newest releases, 0.3.8 and 0.3.9, and runs that fixture's
+protocol 1's minimum and newest releases, 0.3.8 and 0.3.11, and runs that fixture's
 renderer test, artifact checks, and Chromium and WebKit suites against each. Releases
 between them rest on the protocol holding, not on a tested pair. Streams, split browser
 chunks, and dynamic CSS have no compatibility evidence in this protocol.

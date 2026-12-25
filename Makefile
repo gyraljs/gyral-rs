@@ -73,7 +73,7 @@ load: prepare-native
 
 # Protocol 1's minimum and newest Gyral releases, each built and rendered in a throwaway
 # copy. Add GYRAL_CANARY_AGE_GATE=off to test a release younger than the two-week gate.
-GYRAL_CANARY ?= 0.3.8 0.3.9
+GYRAL_CANARY ?= 0.3.8 0.3.11
 gyral-canary: prepare-native
 	cargo build --locked -p gyral-axum-example
 	node tools/gyral-canary.mjs $(if $(filter off,$(GYRAL_CANARY_AGE_GATE)),--without-age-gate) $(GYRAL_CANARY)

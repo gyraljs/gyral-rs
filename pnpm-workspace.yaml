@@ -3,3 +3,10 @@ allowBuilds:
 
 # Adopt a version only once it is two weeks old (Gyral's ADR 0032, docs/security.md).
 minimumReleaseAge: 20160
+
+# Gyral 0.3.11 (published 2026-12-23) is the owner-approved, verified release the examples
+# use, so it comes in early (ADR 0032's exception for a Gyral release). pnpm 12 checks the
+# lockfile against the age gate too. Remove these once 0.3.11 is two weeks old (2027-01-06).
+minimumReleaseAgeExclude:
+  - '@gyral/core@0.3.11'
+  - '@gyral/ssr@0.3.11'

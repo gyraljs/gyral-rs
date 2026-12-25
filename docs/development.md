@@ -1,7 +1,7 @@
 # Local development
 
-Run commands from the repository root. Rust is pinned to 1.99.1, edition 2024;
-Node 24.22.0 and pnpm 12.14.0 build the example bundles. Python 3.11+ runs policy
+Run commands from the repository root. Rust is pinned to 1.100.1, edition 2024;
+Node 24.24.0 and pnpm 12.29.0 build the example bundles. Python 3.11+ runs policy
 checks. Install cargo-nextest 0.9.148, cargo-deny 0.20.2, cargo-audit 0.22.2,
 cargo-cyclonedx 0.5.9, and SQLx CLI 0.9.1 for
 the full gate. The CLI and query macros use the same SQLx 0.9.1 release.
@@ -9,7 +9,7 @@ the full gate. The CLI and query macros use the same SQLx 0.9.1 release.
 ```sh
 rustup show
 corepack enable
-corepack prepare pnpm@12.14.0 --activate
+corepack prepare pnpm@12.29.0 --activate
 cargo install cargo-nextest --version 0.9.148 --locked
 cargo install cargo-deny --version 0.20.2 --locked
 cargo install sqlx-cli --version 0.9.1 --locked --no-default-features --features sqlite
@@ -42,11 +42,11 @@ Cargo has no age gate, so check crates.io publish dates before a lockfile refres
 ([security](security.md)). The same two weeks apply to the Rust, Node, and pnpm
 toolchains, CI actions, and the Dockerfiles' base images. Date a toolchain by its
 release on static.rust-lang.org or in nodejs.org's `index.json`, not by the commit
-date in its version string. Official image tags are rebuilt in place, so a tag's
-current digest can be younger than its version; pin the digest of a push that is two
-weeks old, which the history of
-[docker-library/repo-info](https://github.com/docker-library/repo-info) records for
-each tag, or a dated Debian tag. Related packages
+date in its version string. Official image tags are rebuilt in place, and a
+base image's age is that of the software it carries (the Node, Rust, or Debian
+point release), not of Docker's rebuild: pin the digest of the tag's newest
+rebuild, or the newest dated Debian tag, so the image keeps Debian's security
+updates (Gyral's ADR 0032). Related packages
 share a proposal: SHA-2 with HMAC, the Serde family, the embedded runtime, and
 the Gyral packages. CI actions also share a proposal. SHA-2 and HMAC must use
 compatible digest traits; an isolated major upgrade can fail even when the
@@ -61,8 +61,8 @@ pnpm 12 reads build permissions from [pnpm-workspace.yaml](../pnpm-workspace.yam
 Only esbuild may run an installation script. Its `minimumReleaseAge` holds every
 version for two weeks, Gyral releases included. When the owner approves and verifies a
 younger Gyral release, `minimumReleaseAgeExclude` exempts its exact versions, and the next
-dependency update after the release turns two weeks old removes the exemption. No release
-is exempt now. To test a younger one in a throwaway copy without adopting it, run
+dependency update after the release turns two weeks old removes the exemption. Gyral 0.3.11,
+the examples' release, is exempt until January 6, 2027. To test a younger one in a throwaway copy without adopting it, run
 `make gyral-canary GYRAL_CANARY=x.y.z GYRAL_CANARY_AGE_GATE=off`. Docker builds, source distributions, and the
 release fingerprint include this configuration.
 
@@ -74,7 +74,7 @@ release fingerprint include this configuration.
 | `make operating` | Isolated startup readiness, metrics/IDs, JSON/OTLP redaction, W3C parent correlation, and active-request SIGTERM/SIGINT shutdown. |
 | `make load` | Release fixture: ten-second warmup, sixty-second four-client profile, RSS/latency/queue budgets, burst shedding, and recovery. |
 | `make release-evidence` | Build/check the reference container and prepare local source/binary archives, SBOMs, lockfiles, descriptor, and checksums. |
-| `make gyral-canary` | Install protocol 1's minimum and newest Gyral releases (0.3.8 and 0.3.9) into throwaway copies, then build and render the SSR example with each: renderer test, artifact checks, and Chromium/WebKit suites. Needs registry access. |
+| `make gyral-canary` | Install protocol 1's minimum and newest Gyral releases (0.3.8 and 0.3.11) into throwaway copies, then build and render the SSR example with each: renderer test, artifact checks, and Chromium/WebKit suites. Needs registry access. |
 | `make policy` | Pinned skill hashes, registry lockfile integrity, local doc links, crate boundaries, and publishing metadata. |
 | `make package` | `cargo publish --dry-run` for the four crates in dependency order, package content and size bounds, and an offline docs.rs build without the native archive. |
 | `make check` | Policy, Rust formatting, and strict Clippy across every target. |
@@ -93,7 +93,7 @@ release fingerprint include this configuration.
 | `make client-docker` | Build the separate non-root Askama client example image. |
 | `make client-docker-smoke` | Check pages, CRUD, persisted ownership across container replacement, assets, runtime contents, and graceful SIGTERM. |
 
-The supported embedded build is Linux x86_64 GNU with Rust 1.99.1. Run
+The supported embedded build is Linux x86_64 GNU with Rust 1.100.1. Run
 `make prepare-native` before a raw Cargo command that builds V8. Root Make targets
 prepare automatically. The reviewed size/SHA-256 pin lives in `tools/v8-archive.json`;
 Cargo consumes the verified local archive through root configuration. A corrupt
