@@ -29,7 +29,7 @@ thiserror = "2.0.21"
 tokio = { version = "1.53.2", features = ["rt", "macros", "sync", "time"] }
 tracing = "0.1.44"
 axum = "0.8.9"
-metrics = "0.24.6"
+metrics = "0.25.1"
 base64 = "0.23.1"
 sha2 = "0.11.0"
 # Examples, dev-dependencies, and tools keep exact pins; they never reach consumers.
